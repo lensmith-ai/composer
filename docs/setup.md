@@ -74,18 +74,17 @@ One at a time, with a default in [brackets]. Press Enter to take it.
    set, that day's brief is skipped and the log and `/schedule` say why.
 8. **Port** on this computer.
 
-Then it prints what it chose, how to start the app, and the three ways to get a brief every day (below). Run `./setup.sh` (or `composer setup`) again at any time: it
+Then it prints what it chose, how to start the app, and the two ways to get a brief every day (below). Run `./setup.sh` (or `composer setup`) again at any time: it
 keeps your key, sources, lenses and briefs, and `--reconfigure provider|checker|sources|parser|narration|schedule|port` asks one
 part again.
 
 ## To get this every day
 
-Setup's last lines name three ways:
+Setup's last lines name two ways:
 
 1. **This computer**: turn on the daily brief (setup asks; later, `composer setup --reconfigure schedule`). It
    runs only while `composer up` runs and the computer is awake, and you read it on that computer.
 2. **Your own server with a domain**: always on, and you can read it from anywhere. See [deploy-vps.md](deploy-vps.md).
-3. **No setup (coming soon)**: a daily brief by email from [lensmith.ai](https://lensmith.ai), with nothing to install. It is not live yet.
 
 ## With no questions: an answers file
 

@@ -7,6 +7,12 @@ Each release note is written from this file and checked against it by claim-seal
 
 ## [Unreleased]
 
+### Changed
+
+- The README, the setup guide and the closing note of `composer setup` no longer list an emailed brief from lensmith.ai
+  as a way to get a brief every day. There is no emailed brief: lensmith.ai shows a recorded brief and links to this
+  code. The two ways are your own computer and your own server.
+
 ## [0.2.1] - 2026-11-13
 
 Two small fixes. In plain words:

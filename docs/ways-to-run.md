@@ -46,10 +46,9 @@
 
 ## To get this every day
 
-Pick one of three:
+Pick one of two:
 
 1. **Your laptop.** Turn on the daily brief (`./setup.sh` asks; later, `composer setup --reconfigure schedule`). It
    runs only while `composer up` runs and that computer is awake, and you read it on that computer.
 2. **Your own server with a domain.** Always on, and you can read it from anywhere, on any device. The container
    image, Caddy for HTTPS and one login: [docs/deploy-vps.md](deploy-vps.md).
-3. **No setup (coming soon).** A daily brief by email from [lensmith.ai](https://lensmith.ai), with nothing to install. It is not live yet.
