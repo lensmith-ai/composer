@@ -24,6 +24,16 @@ for (const name of engines) {
       const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
       const page = await ctx.newPage();
       const problems = [];
+      // A refusal by the page's policy reaches the console without saying where it came from. The page's own event
+      // does: it is listened for before the page's first script, and names the file, line and element.
+      await page.addInitScript(() => {
+        window.__csp = [];
+        document.addEventListener('securitypolicyviolation', (e) => {
+          const t = e.target || {};
+          window.__csp.push(`${e.violatedDirective} at ${e.sourceFile || '(no file)'}:${e.lineNumber}:${e.columnNumber} `
+            + `on ${t.nodeName || '?'}${t.id ? `#${t.id}` : ''}`);
+        });
+      });
       page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text().slice(0, 160)}`); });
       page.on('pageerror', (e) => problems.push(`page error: ${String(e).slice(0, 160)}`));
       page.on('requestfailed', (r) => problems.push(`failed request: ${r.url().slice(0, 160)}`));
@@ -39,6 +49,7 @@ for (const name of engines) {
         status = res ? res.status() : 0;
         await page.waitForTimeout(1500);
         const text = (await page.textContent('body')) || '';
+        for (const v of await page.evaluate(() => window.__csp || [])) problems.push(`policy: ${v.slice(0, 240)}`);
         if (status !== 200) problems.push(`HTTP ${status}`);
         if (text.trim().length < 20) problems.push('the page shows no text');
       } catch (e) {

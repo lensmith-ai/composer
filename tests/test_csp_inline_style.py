@@ -16,6 +16,8 @@ FORMS = [
     ("a <style> element made by a script", re.compile(r"""createElement\(\s*["']style["']""")),
     ("setAttribute of a style", re.compile(r"setAttribute\(\s*[\"']style[\"']")),
     ("a style attribute written into HTML", re.compile(r"""style=\\?["'][^"']""")),
+    # a value joined on: in '<i style="' + colour + '">' the quote that opens the value ends the script's own string
+    ("a style attribute written into HTML from pieces", re.compile(r"""style=\\?(?:"'|'")\s*\+""")),
 ]
 
 
@@ -40,10 +42,18 @@ class InlineStyleTests(unittest.TestCase):
         self.assertEqual(found, [], "\n".join(found))
 
     def test_the_scan_has_teeth(self):
-        for bad in ('cv.style.cssText+="a:b"', 'el.style = "a:b"', "document.createElement('style')", 'cv.style.cssText="position:absolute"', 'x.setAttribute("style","a:b")', "h='<i style=\"a:b\">'"):
+        for bad in ('cv.style.cssText+="a:b"', 'el.style = "a:b"', "document.createElement('style')", 'cv.style.cssText="position:absolute"', 'x.setAttribute("style","a:b")', "h='<i style=\"a:b\">'", "h='<i style=\"'+c+'\">'"):
             self.assertTrue(any(rx.search(bad) for _, rx in FORMS), bad)
         for good in ('cv.style.position="absolute"', 'el.style.setProperty("z-index","3")', 'r.style.cssText+"}"', "if(a.cssText==b)", "if(el.style==null)"):
             self.assertFalse(any(rx.search(good) for _, rx in FORMS), good)
+
+    def test_the_browser_smoke_says_where_a_refusal_came_from(self):
+        # The scan above reads the scripts and cannot see a refusal that no form in them explains; the browser's own
+        # event names the file, line and element, and has to be listened for before the page is opened.
+        smoke = (ROOT / "tests/stranger/browser_smoke.mjs").read_text(encoding="utf-8")
+        self.assertIn("addEventListener('securitypolicyviolation'", smoke)
+        self.assertLess(smoke.index("page.addInitScript("), smoke.index("page.goto("))
+        self.assertIn("problems.push(`policy: ", smoke)
 
     def test_the_served_pages_really_have_no_unsafe_inline(self):
         for rel in ("composer/app_static.py", "composer/window.py"):
