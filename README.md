@@ -146,7 +146,7 @@ I have not read every line of the code. I do review what it does and how it beha
 
 Here is what guards it, in place of me reading the code:
 
-- **Offline tests**, which use invented feeds and scripted model replies, so they need no network and no key. CI is set up to run them on Ubuntu and macOS, on Python 3.10 and 3.13. In the last run on the main branch (read 2026-12-25), GitHub started no machine for the two macOS test jobs, so those did not run.
+- **Offline tests**, which use invented feeds and scripted model replies, so they need no network and no key. CI is set up to run them on Ubuntu and macOS, on Python 3.10 and 3.13.
 - **Installer tests**, which break downloads, checksums and Python on purpose. CI also runs the real install on macOS.
 - **Browser tests** run the demo pages and the app page in Chromium and WebKit at three screen widths. A nightly job also installs Composer as a stranger would and opens it in a browser; that job is failing at its browser step (read 2026-12-25).
 - **A secret scan** (gitleaks) of every commit, and a test that fails if private names, server paths or key shapes appear.
