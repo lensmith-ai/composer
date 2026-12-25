@@ -1,5 +1,9 @@
 # Lensmith Composer
 
+**Lensmith Composer reads the feeds you pick, writes a short brief through a lens you choose, and checks each claim against the article it cites.** It is for people who follow a few blogs or news feeds and want a daily summary where every claim shows how well its source backs it. You run it on your own computer, with your own model key.
+
+[Install it](#install-it) · [See the demo with no key](#try-it-without-installing)
+
 <table>
 <tr>
 <td width="33%"><img src="docs/readme/brief.png" alt="Phone screen of a finished brief. Its title, Safety decisions need policy-relevant evidence, is at the top, above a drawing of six feeds (Google AI, Google DeepMind, Hugging Face, Microsoft Research, PyTorch and arXiv cs.AI), 5 items each, woven through a screen and the system improvements lens. Below the drawing: Checked 6/6, then a short readout of the edition."></td>
@@ -14,8 +18,6 @@
 </table>
 
 <sub>Screenshots of the demo in <code>docs/demo</code>, which replays a brief recorded on 2026-11-02. Every word in them is from that brief. (The page's own label says "the live edition"; this one is a replay.)</sub>
-
-**Lensmith Composer reads the feeds you pick, writes a short brief through a lens you choose, and checks each claim against the article it cites.** It is for people who follow a few blogs or news feeds and want a daily summary where every claim shows how well its source backs it. You run it on your own computer, with your own model key.
 
 A lens is a few words of your own, like "what this means for small teams" or "where the risks are." Each insight in the brief cites feed items by their exact titles. Then [claim-seal](https://github.com/lensmith-ai/claim-seal) checks each one. Is the cited title really in the feed? (Plain code, no model.) Does the article back the claim, partly back it, or not? (A model reads both.) Each insight is printed with that label, a link to each article, and the exact words that each article backs.
 
