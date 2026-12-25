@@ -95,7 +95,7 @@ Composer calls the model with your own key. Nothing goes through any other servi
 
 ## What a brief costs
 
-A brief with the default settings makes 7 model calls: 1 to write, 5 to check the insights, and 1 to check the connection. A retry makes 8. One live brief on 2026-11-01 used 14,334 input and 4,679 output tokens, which cost about $0.08 at Anthropic's published Claude Sonnet 5.5 prices ($2 and $10 per million tokens, read 2026-11-01). It took 29 seconds. Your cost moves with the number of sources, the model and any retry. The working is in [docs/cost.md](docs/cost.md).
+A brief with the default settings makes 7 model calls: 1 to write, 5 to check the insights, and 1 to check the connection. A retry makes 8. That cost about $0.08 at Anthropic's published Claude Sonnet 5.5 prices ($2 and $10 per million tokens, read 2026-11-01). Your cost moves with the number of sources, the model and any retry. The working is in [docs/cost.md](docs/cost.md).
 
 ## Run it every day
 
@@ -146,12 +146,11 @@ I have not read every line of the code. I do review what it does and how it beha
 
 Here is what guards it, in place of me reading the code:
 
-- **839 automated tests**, which use invented feeds and scripted model replies, so they need no network and no key. They were last run on 2026-11-13 on Python 3.12: all pass, 4 skipped. CI runs them on Ubuntu and macOS, on Python 3.10 and 3.13.
-- **The installer is tested on its own.** A fault suite ran it 64 times across 27 scenarios (a download source down or slow, a file that fails its checksum, no Python, a folder it must refuse). Every run ended as it should. CI also runs the real install on macOS, and it passed on my own Mac on 2026-11-09 (built from commit 926837d).
+- **Offline tests**, which use invented feeds and scripted model replies, so they need no network and no key. CI runs them on Ubuntu and macOS, on Python 3.10 and 3.13.
+- **Installer tests**, which break downloads, checksums and Python on purpose. CI also runs the real install on macOS.
 - **Browser tests** run the demo pages and the app page in Chromium and WebKit at three screen widths.
-- **A secret scan** (gitleaks) found nothing in any commit except one made-up marker string in a test, which its config allows. One test fails if private names, server paths or key shapes appear in the files or the history.
+- **A secret scan** (gitleaks) of every commit, and a test that fails if private names, server paths or key shapes appear.
 - **A security review** on 2026-11-01 attacked Composer as a hostile feed, a hostile web page and a hostile network would. What it found is fixed. A second review attacked the fixes ([SECURITY.md](SECURITY.md)). Both reviewers were AI models. No human has audited the code.
-- **One live brief** from a fresh install, with a real Anthropic key and the default model: 7 calls, 29 seconds, about 8 cents. Every insight got a claim-seal verdict, and the seal verified.
 
 I have not run the OpenAI-compatible path live. It is tested only against the documented request and reply shapes. Treat Composer as a working experiment, and open an issue if something looks wrong. More detail: [docs/how-it-was-built.md](docs/how-it-was-built.md).
 
