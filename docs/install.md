@@ -13,7 +13,7 @@ prints a line like this. Cmd+click it, or paste it into your browser:
 Open: http://127.0.0.1:8765/
 ```
 
-(The script lives in the Composer repository on GitHub, on its `main` branch. Every release also carries it, with its SHA-256, on the release page. `lensmith.ai` will serve a copy later.)
+(The script lives in the Composer repository on GitHub, on its `main` branch. Every release also carries it, with its SHA-256, on the release page. `lensmith.ai` does not serve a copy yet, so the mirror column in the table below has nothing behind it unless you set your own.)
 
 ## What you will see
 
@@ -85,7 +85,7 @@ Common cases:
   (it asks for your Mac password through `sudo`; it is the only time anything here uses `sudo`. python.org's own installer may also add a line to your shell profile).
 - **Your home folder cannot be written.** It says so and stops. Pick another folder: `... | sh -s -- --home /some/folder`.
 - **A shared temporary folder.** If `TMPDIR` is a folder other accounts can change, it stops and says so. Set `TMPDIR` to a folder of your own.
-- **A company network that blocks both GitHub and PyPI.** Put our mirror's address in `COMPOSER_MIRROR_URL`, or
+- **A company network that blocks both GitHub and PyPI.** Put your own mirror's address in `COMPOSER_MIRROR_URL`, or
   download the files yourself and point `COMPOSER_FILES_DIR` at the folder.
 
 ## Where each file comes from
