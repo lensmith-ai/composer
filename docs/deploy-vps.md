@@ -9,15 +9,7 @@ The same files run on your own computer first, with a local certificate authorit
 Compose v5, unless its block says **runs on your server** (it needs your server, your domain or your DNS provider,
 so we could not run it for you). Lines that start with `#` are notes, not commands.
 
-**What works.** This guide is written for Composer 0.2. Each part below is proved, and the one thing that depends on the release is the published image.
-
-| part | status |
-|---|---|
-| The image, Compose, Caddy, HTTPS, the login, the app reachable only through Caddy | works; proved by `tests/deploy/proof.sh` |
-| `composer up` (the command the image runs), your key in the data volume, the daily brief, `composer backup` / `composer restore` | works (steps 7 to 9) |
-| Copying your whole data volume out and restoring it | works (step 9) |
-| Optional narration, as a separate image | works (see [Narration](#narration-optional-not-in-the-default-image)) |
-| A published image to pull, and its attestation | works from 0.2.0 (you can also build the image on the server) |
+This guide is written for Composer 0.2.
 
 ## What you get
 
@@ -39,9 +31,7 @@ so we could not run it for you). Lines that start with `#` are notes, not comman
 ## What you need
 
 - A Linux server with a public IPv4 address (IPv6 too, if you like) and SSH access. A small one is enough for text
-  briefs: on our test machine the app used 20 to 32 MB of memory at rest and Caddy 14 MB, and Docker reported the
-  image as 47 MB. These numbers are for 0.1 with no brief running; we will measure them again for 0.2, including
-  while a brief is composed, and narration needs more.
+  briefs. Narration needs more.
 - A domain name, or a subdomain of one you have, such as `brief.example.com`.
 - About 20 minutes.
 
@@ -131,7 +121,7 @@ Keep `.env` private: it is ignored by git and not copied into the image.
 
 ## 6. Build the image
 
-Until the first release is published, build the image on the server from the files you cloned (a minute or two):
+Build the image on the server from the files you cloned (a minute or two):
 
 ```sh
 docker compose build composer
@@ -239,7 +229,7 @@ docker compose up -d
 
 Before any update, take a copy as in step 9.
 
-**Today (built from source):**
+**If you built from source:**
 
 ```sh
 # runs on your server
@@ -252,8 +242,8 @@ docker compose up -d
 ```
 
 An update is a transaction: when a new version needs a newer data schema, it copies your current data, migrates
-the copy, and only then switches the pointer inside the volume; the old data is kept untouched. **After the first
-release**, to update: set the new `COMPOSER_VERSION` in `.env`, then `docker compose pull` and `docker compose up -d`.
+the copy, and only then switches the pointer inside the volume; the old data is kept untouched. **If you use the published
+image**, to update: set the new `COMPOSER_VERSION` in `.env`, then `docker compose pull` and `docker compose up -d`.
 To roll back:
 
 ```sh
