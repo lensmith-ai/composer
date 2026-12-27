@@ -513,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args)
     except (registry.RegistryError, ProviderError, ValueError, HomeError, SetupError, LifecycleError,
-            SettingsError, AnswersError) as exc:
+            SettingsError, AnswersError, OSError, OverflowError) as exc:
         print(f"composer: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
