@@ -700,7 +700,7 @@ def handler_for(app: App, *, local_only: bool = True, trusted=None, public_origi
             self._json(status, obj)
 
         def log_message(self, fmt, *args):  # one short line per request, no headers or bodies
-            print(f"{self.address_string()} {self.command} {self.path[:200]} {args[1] if len(args) > 1 else ''}",
+            print(f"{self.address_string()} {self.command} {getattr(self, 'path', '-')[:200]} {args[1] if len(args) > 1 else ''}",
                   flush=True)
 
     return Handler
