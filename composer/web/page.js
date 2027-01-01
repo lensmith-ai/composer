@@ -1,4 +1,4 @@
-/* Lensmith Composer page: plays a brief's steps, then shows the brief.
+/* Composer page: plays a brief's steps, then shows the brief.
    It reads the brief from the JSON block in this page (id "edition"); it fetches nothing,
    except in live mode (served by `composer serve`), where the form posts to /api/compose.
    Every piece of text is set with textContent, never as HTML. */

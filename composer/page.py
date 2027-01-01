@@ -26,7 +26,7 @@ TEMPLATE = """<!doctype html>
 <title>{title}</title>
 <style>{css}</style>
 </head><body><div class="col">
-<header class="mast"><b>lensmith composer</b><span>{badge}</span></header>
+<header class="mast"><b>composer</b><span>{badge}</span></header>
 <p class="sentence">Compose from <em id="sentence-sources"></em> through the lens <em id="sentence-lens"></em>.</p>
 <form id="compose" autocomplete="off">
 <fieldset id="picks"><legend class="meta">Sources</legend></fieldset>

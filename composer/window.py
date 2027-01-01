@@ -285,8 +285,7 @@ def window_html(ed: dict, picker_rows: list[str]) -> str:
     settled = ('<div class="cmprun" id="cmpRun"><div class="cmprunhead"><span class="cmpdot" aria-hidden="true"></span>'
                '<span class="cmpstep" id="cmpStep">Composition complete.</span><span id="cmpEntryStatus" class="sr-only" '
                'aria-live="polite" aria-atomic="true"></span><span class="cmpclock" id="cmpClock" aria-hidden="true"></span>'
-               '</div><p class="lw-mk cmp-assembly-piece is-in">lensmith · the live edition</p>'
-               '<header class="cmp-composed-mast cmp-assembly-piece is-in"><span class="mbtn" aria-hidden="true">☰</span><h2>'
+               '</div><header class="cmp-composed-mast cmp-assembly-piece is-in"><span class="mbtn" aria-hidden="true">☰</span><h2>'
                + e(cards[0]["insight"]) + '</h2><span class="mbtn" aria-hidden="true">ⓘ</span></header>'
                '<div class="daterow cw-daterow"><div class="sub cw-mast-sub cmp-assembly-piece is-in">'
                + e(f"{d.strftime('%A, %B')} {d.day}, {d.year}") + '</div><div class="status cw-mast-status '
@@ -300,7 +299,7 @@ def window_html(ed: dict, picker_rows: list[str]) -> str:
                + '<div class="cdeckfoot cmp-assembly-piece is-in"><div class="cdots">'
                + "".join(f'<span class="cdot{" on" if i == 0 else ""}"></span>' for i in range(n))
                + f'</div><div class="ccount">1 of {n}</div></div>' + went + receipt + "</section></div></div>")
-    head = ('<div class="cmpmast" aria-hidden="true">lensmith</div><div class="cmphead"><span class="infobtn menubtn" '
+    head = ('<div class="cmphead"><span class="infobtn menubtn" '
             'id="cmpMenu" aria-hidden="true">☰</span><div class="cmpeye" id="cmpEye">New composition</div>'
             '<span class="cmpsetlink" id="cmpSetLink" aria-hidden="true">' + GEAR_SVG + "</span></div>")
     return ('<!doctype html>\n<html lang="en" class="lw lw-settled"><head><meta charset="utf-8">'
@@ -330,9 +329,7 @@ SITE_CSS = (
     "*{box-sizing:border-box}"
     "html,body{margin:0;background:var(--ground);color:var(--ink)}"
     "body{font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}"
-    ".top,.demo{max-width:80rem;margin:0 auto;padding:0 16px}"
-    ".top{padding-top:12px}"
-    ".mark{font-weight:700;color:var(--amber)}"
+    ".demo{max-width:80rem;margin:0 auto;padding:12px 16px 0}"
     ".demo{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding-bottom:48px}"
     ".head,.about{width:100%;max-width:40rem;text-align:center}"
     ".tag{display:inline-block;margin:18px 0 0;padding:3px 8px;border-radius:4px;background:var(--amber);color:var(--ground);"
@@ -398,7 +395,6 @@ def site_index_html(ed: dict) -> str:
             '<meta http-equiv="Content-Security-Policy" content="' + e(SITE_CSP, quote=True) + '">'
             '<title>Composer, replayed</title><link rel="stylesheet" href="site.css">'
             '<script src="frame.js" defer></script></head><body>'
-            '<header class="top"><span class="mark">lensmith</span></header>'
             '<main class="demo">'
             '<div class="head"><p class="tag">Recorded demo</p><h1>Composer</h1>'
             '<p class="dek">Composer reads a few feeds, writes a short brief through a lens you choose, and checks every '

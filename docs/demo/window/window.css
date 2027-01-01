@@ -7,7 +7,6 @@ html.lw::-webkit-scrollbar,html.lw body::-webkit-scrollbar{display:none}
 .lw .cmpgo.lw-press{transform:scale(.97);filter:brightness(.9)}
 .lw .cmphead .cmpsetlink{pointer-events:none}
 .lw .cmphead .menubtn{pointer-events:none}
-.lw-mk{margin:0 0 6px;padding:max(14px,env(safe-area-inset-top)) 2px 0;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:#ffb020}
 .lw .cmp-composed-mast{padding:2px 2px 10px}
 .lw .cmp-composed-mast.cw-reserved{margin:0;padding:2px 2px 10px!important}
 .lw .daterow.cw-daterow{margin:0 0 12px}
