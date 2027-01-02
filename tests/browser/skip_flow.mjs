@@ -330,6 +330,25 @@ async function failureAfterSkip(browser, engine, log) {
   } finally { await stop(server); }
 }
 
+// open a running job's address while the entry animation's script is still on its way (a slow connection; WebKit also does this
+// by itself): the page must join the run only once that script is there, or there is no Skip button
+async function rejoinLateScript(browser, engine, log) {
+  const server = await startServer({ FIXTURE_FEED_DELAY: '3' });
+  try {
+    const { ctx, page, errors } = await openApp(browser, server, 1280);
+    await page.click('#cmpGo');
+    await page.waitForFunction(() => /[?&]job=/.test(location.search), null, { timeout: 15000 });
+    const job = await page.evaluate(() => (location.search.match(/job=([^&]+)/) || [])[1]);
+    await page.route('**/composer-entry-transition.js', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    await page.goto(new URL(`/app/?job=${job}`, server.app).href, { waitUntil: 'load' });
+    await page.locator('#cwEntrySkip').waitFor({ state: 'visible', timeout: 10000 })
+      .catch(() => { throw new Error('rejoining while the entry script is late shows no Skip button'); });
+    if (errors.length) throw new Error(`the page raised ${errors[0]}`);
+    await ctx.close();
+    log.push('rejoining with a late entry script shows Skip');
+  } finally { await stop(server); }
+}
+
 // reload onto a run that is still going (the app joins it: "rejoin"), then press Skip: the page must still land on the brief
 async function rejoinSkip(browser, engine, log) {
   const server = await startServer({ FIXTURE_FEED_DELAY: '3' });   // a run of about 20 s: still going when the page has reloaded onto it, even on a slow machine
@@ -478,7 +497,7 @@ for (const engine of engines) {
       if (parts.includes('app')) {
         await sweep(browser, engine, width, 0, STRIDE, log);
         await sweep(browser, engine, width, 1.5, SLOW_STRIDE, log);
-        if (width >= 1000) { await failureAfterSkip(browser, engine, log); await rejoinSkip(browser, engine, log); }
+        if (width >= 1000) { await failureAfterSkip(browser, engine, log); await rejoinLateScript(browser, engine, log); await rejoinSkip(browser, engine, log); }
         await reduced(browser, engine, width, log);
       }
       if (parts.includes('replay')) await replay(browser, engine, width, log);

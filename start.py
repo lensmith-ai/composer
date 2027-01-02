@@ -9,6 +9,7 @@ FOLDER = "docs/demo"  # the folder that is served
 PAGE = "index.html"  # the page that opens, inside that folder
 DEMO = []  # commands run first: [expected exit code, arguments to python]
 SERVER = []  # the repository's own server, if it has one
+NOT_ON_WINDOWS = ""  # why it stops on Windows, if it does
 # ---- end of settings ----
 
 import os
@@ -205,6 +206,8 @@ def run_own_server():
 def main():
     if sys.version_info < (3, 10):
         sys.exit("This needs Python 3.10 or newer.")
+    if os.name == "nt" and NOT_ON_WINDOWS:
+        sys.exit(NOT_ON_WINDOWS)
     if SERVER:
         return run_own_server()
     try:

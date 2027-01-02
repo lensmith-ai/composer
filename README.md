@@ -12,6 +12,14 @@ On Windows (Command Prompt):
 git clone https://github.com/lensmith-ai/composer && py composer\start.py
 ```
 
+On Windows (PowerShell):
+
+```
+git clone https://github.com/lensmith-ai/composer; if ($?) { py composer\start.py }
+```
+
+Tried on 2 January 2027 on Windows Server 2025 and Windows 11 on ARM (Python 3.15): the line for each shell starts the page, and Ctrl+C stops it. Nobody watched the browser open.
+
 You need Git and Python 3.10 or newer, and nothing else. It opens the recorded demo: no key, no model call. The app itself is under [Install it](#install-it). It serves only 127.0.0.1 on a free port, prints the address and opens your browser. Ctrl+C stops it.
 
 **Composer reads the feeds you pick, writes a short brief through a lens you choose, and checks each claim against the article it cites.** It is for people who follow a few blogs or news feeds and want a daily summary where every claim shows how well its source backs it. You run it on your own computer, with your own model key.
@@ -41,7 +49,7 @@ I use the private version of Composer to write the briefs I read. This repositor
 
 ## Install it
 
-Composer runs on macOS and Linux. On Windows, use WSL2 (Ubuntu) or the container ([docs/setup.md](docs/setup.md)). It is not tested on native Windows.
+Composer runs on macOS and Linux. On Windows, use WSL2 (Ubuntu) or the container ([docs/setup.md](docs/setup.md)). The app is not tested on native Windows; only the one line at the top, which opens the recorded demo, was tried there.
 
 On a Mac or a Linux computer, paste this in a terminal and press Enter:
 

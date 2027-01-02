@@ -4777,9 +4777,12 @@ window.__buildLoom=buildLoom;
   if(!job&&!qp("demo")){
     landOnComposer();
   }else if(job&&JOB_RE.test(job)){
+    // The sand engine and the entry animation are deferred scripts: the job's answer can arrive before they have run (WebKit does
+    // this), and a run joined then has no Skip button. Join only after them. DOMContentLoaded comes after every deferred script.
+    var lateScripts=document.readyState==="loading"?new Promise(function(r){document.addEventListener("DOMContentLoaded",r,{once:true});}):Promise.resolve();
     bootPersistedJob(job).then(function(record){
       afterBoot();
-      if(record&&!jobHasText(record))attachToJob(job,record);
+      if(record&&!jobHasText(record))return lateScripts.then(function(){attachToJob(job,record);});
     }).catch(function(err){
       var boot=document.getElementById("briefBoot");
       if(boot)boot.textContent="Could not load the requested brief.";
